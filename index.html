@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.open-meteo.com https://generativelanguage.googleapis.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Signalbox: describe a task, get a workflow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Signalbox</h1>
+  <p>Say what you want done. Check the route, change anything, then run it. Only the listed safe actions can ever execute.</p>
+</header>
+
+<section class="ask" aria-label="Your request">
+  <label for="request">What should happen?</label>
+  <textarea id="request" rows="3">Load students with marks above 75, sort by marks, count them, if count is above 2 notify me "Scholarship list is ready", then save as csv</textarea>
+  <div class="row">
+    <button id="build" class="primary">Build plan</button>
+    <span class="examples" id="examples">Try:</span>
+  </div>
+  <details>
+    <summary>Use Gemini to read requests (optional)</summary>
+    <p>Without a key, built-in rules read your request on this device. With a key, the request is sent to Google. The key stays in this tab and is forgotten on reload.</p>
+    <div class="row">
+      <label>API key <input id="key" type="password" autocomplete="off"></label>
+      <label>Model <input id="model" value="gemini-3.8-flash"></label>
+    </div>
+  </details>
+  <p id="note" class="note" role="status"></p>
+</section>
+
+<main>
+  <section aria-labelledby="plan-h">
+    <div class="bar">
+      <h2 id="plan-h">Plan</h2>
+      <button id="run" class="primary" disabled>Run plan</button>
+      <button id="resume" hidden>Resume</button>
+      <button id="add">Add step</button>
+    </div>
+    <ul id="problems" class="problems" role="alert"></ul>
+    <ol id="steps"></ol>
+    <details id="json-box">
+      <summary>Edit as JSON</summary>
+      <textarea id="json" rows="14" spellcheck="false" aria-label="Plan as JSON"></textarea>
+      <button id="apply">Apply JSON</button>
+    </details>
+  </section>
+
+  <aside>
+    <div class="bar"><h2>Run log</h2><button id="export" disabled>Export log</button></div>
+    <div id="toasts" aria-live="polite"></div>
+    <ol id="log" aria-live="polite"></ol>
+    <div id="files"></div>
+  </aside>
+</main>
+
+<script src="js/actions.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

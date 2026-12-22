@@ -1,0 +1,53 @@
+:root{--paper:#e9eef1;--card:#fff;--ink:#14233a;--mute:#56657a;--rail:#9aa8b8;--blue:#2446c8;--green:#0e7a54;--amber:#9a5b00;--red:#b42318}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;max-width:1180px;padding:24px 20px 60px;background:var(--paper);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif}
+header{border-bottom:4px solid var(--ink);margin-bottom:24px}
+h1{margin:0;font-size:clamp(2.4rem,7vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+header p{max-width:62ch;color:var(--mute)}
+h2{margin:0;font-size:1.3rem;margin-right:auto}
+label{font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--rail);border-radius:4px;padding:6px 8px;max-width:100%;min-width:0}
+textarea{width:100%;resize:vertical}
+#json,#log,.step-id{font-family:"Overpass Mono",ui-monospace,monospace}
+button{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:5px 14px;font-weight:600;cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{margin-top:10px}
+.chip{border:1px solid var(--rail);font-weight:400;font-size:.9rem;padding:2px 10px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--mute)}
+.note{color:var(--amber);font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;margin-top:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.problems{color:var(--red);padding-left:20px}
+/* The plan is a track: each step is a station with a signal lamp. */
+#steps{list-style:none;padding:0;margin:14px 0}
+.step{position:relative;padding:0 0 16px 46px;--lamp:var(--card)}
+.step::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:6px;background:var(--rail)}
+.step:last-child::before{bottom:auto;height:24px}
+.step::after{content:"";position:absolute;left:5px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--lamp);border:4px solid var(--ink)}
+.step[data-status=running]{--lamp:var(--blue)}
+.step[data-status=ok]{--lamp:#19b67f}
+.step[data-status=recovered]{--lamp:#f0a81e}
+.step[data-status=failed]{--lamp:#e0362a}
+.step[data-status=skipped]::before{background:repeating-linear-gradient(var(--rail) 0 6px,transparent 6px 12px)}
+.box{background:var(--card);border-left:4px solid var(--ink);padding:10px 14px}
+.head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.head select{font-weight:600}
+.step-id{color:var(--mute)}
+.state{margin-right:auto;color:var(--mute);font-size:.9rem}
+.head button{border-width:1px;padding:0 9px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:8px}
+.fields label{display:flex;flex-direction:column;font-weight:400;font-size:.85rem;color:var(--mute)}
+.fields input,.fields select,.fields textarea{color:var(--ink);font-size:.95rem}
+.fields .wide{grid-column:1/-1}
+aside{min-width:0}
+#log{list-style:none;padding:0;font-size:.82rem}
+#log li{border-left:5px solid var(--rail);background:var(--card);padding:6px 10px;margin-bottom:4px;overflow-wrap:anywhere}
+#log li.ok{border-color:var(--green)}#log li.warn,#log li.skip{border-color:var(--amber)}#log li.error{border-color:var(--red);color:var(--red)}
+#log pre{margin:4px 0 0;white-space:pre-wrap;max-height:180px;overflow:auto;font:inherit}
+.toast{background:var(--ink);color:#fff;padding:10px 14px;margin:10px 0;border-radius:4px}
+#files button{margin:8px 8px 0 0}
