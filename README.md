@@ -1,13 +1,13 @@
 # Signalbox
 
-## Features
+A natural-language workflow builder. Type a task, get an editable plan, run it with predefined safe actions, and read the run log.
 
-- Plain-English workflow planning
-- Optional Gemini integration
-- Editable workflow steps
-- Sample datasets and pasted CSV support
-- Data filtering, sorting and counting
-- Conditional actions and notifications
+Built for the "Natural-Language Workflow Builder" prize category (Hacktoberfest Hack Day Amaravati x AIBPT club, VIT-AP).
+
+## Features
+- Plain English to structured plan (offline rules, or Gemini with your own key)
+- Editable steps: add, remove, reorder, change settings, or edit JSON
 - Input and output validation
-- Failure handling with retry, skip and fallback
-- Run logs with export
+- Conditional steps
+- Failure handling per step: stop, skip, retry, fallback, plus resume from the failed step
+- Run log with export
